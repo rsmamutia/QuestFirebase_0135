@@ -1,5 +1,7 @@
 package com.example.my.modeldata
 
+import android.provider.Contacts
+
 data class Siswa(
     val id: Long = 0,
     val nama: String = "",
@@ -20,4 +22,9 @@ fun Siswa.toDetailSiswa(): DetailSiswa = DetailSiswa(id, nama, alamat, telpon)
 data class  UIStateSiswa(
     val detailSiswa: DetailSiswa = DetailSiswa(),
     val isEntryValid: Boolean = false
+)
+
+fun Siswa.toUIStateSiswa(isEntryValid: Boolean = false): UIStateSiswa = UIStateSiswa(
+    detailSiswa = this.toDetailSiswa(),
+    isEntryValid = isEntryValid
 )
