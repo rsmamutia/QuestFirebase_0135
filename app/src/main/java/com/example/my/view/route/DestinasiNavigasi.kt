@@ -1,4 +1,6 @@
 package com.example.my.view.route
 
-object DestinasiNavigasi {
+interface DestinasiNavigasi {
+    val route: String
+    val titleRes: Int
 }
